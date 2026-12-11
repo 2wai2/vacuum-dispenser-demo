@@ -180,15 +180,19 @@ button:disabled { cursor: default; opacity: .46; }
 .skip-link:focus { clip-path: none; }
 
 .app-shell {
-  width: min(100%, 1660px);
-  margin: auto;
-  display: grid;
-  grid-template-columns: clamp(182px, 15vw, 230px) minmax(0,1fr);
-  grid-template-areas: ". bar" "nav main";
-  column-gap: clamp(18px, 2vw, 34px);
-  padding: 14px clamp(22px, 3.3vw, 58px) 36px 14px;
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding: 14px clamp(20px, 3.3vw, 52px) 36px;
 }
-.top-bar { grid-area: bar; padding: 9px 0 14px; }
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 6px 0 13px;
+  border-bottom: 1px solid #cddacc;
+  margin-bottom: 21px;
+}
 .brand { display: flex; align-items: center; gap: 12px; min-height: 39px; font-size: 18px; font-weight: 650; }
 .brand-mark {
   width: 36px;
@@ -203,13 +207,12 @@ button:disabled { cursor: default; opacity: .46; }
 }
 .brand-mark .icon { width: 18px; height: 18px; stroke-width: 2.1; }
 
-.demo-tabs { grid-area: nav; align-self: start; display: grid; gap: 4px; padding-top: 14px; }
+.demo-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
 .demo-tabs button {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
-  min-height: 58px;
+  min-height: 44px;
   padding: 10px 14px;
   color: var(--muted);
   background: transparent;
@@ -223,9 +226,9 @@ button:disabled { cursor: default; opacity: .46; }
 .demo-tabs button:hover { background: var(--surface-low); }
 .demo-tabs button[aria-pressed="true"] { background: var(--secondary-container); color: var(--on-secondary-container); font-weight: 720; }
 
-main { grid-area: main; min-width: 0; }
-.page-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 14px; margin: 9px 0 19px; }
-.page-head span { color: var(--muted); font-size: 15px; font-weight: 580; }
+main { min-width: 0; }
+.page-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 17px; }
+.page-head p { margin-top: 5px; color: var(--muted); font-size: 15px; font-weight: 580; }
 .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(322px, 34%); align-items: start; gap: 12px; }
 .viewer-column, .panel { display: grid; min-width: 0; gap: 12px; }
 .card { border-radius: var(--card-radius); background: var(--surface); }
@@ -325,7 +328,6 @@ canvas:active { cursor: grabbing; }
 .playback #play { background: var(--primary); color: white; min-width: 96px; }
 .playback #play:hover { background: var(--primary-dark); color: white; }
 #reset { margin-left: auto; }
-#part-tools { padding-top: 7px; }
 
 .stage-card, .signals-card, .part-detail, .part-catalog { padding: 19px; }
 .stage-card { background: var(--primary-container); color: var(--on-primary-container); }
@@ -461,16 +463,11 @@ canvas:active { cursor: grabbing; }
   background: #2c653a;
 }
 
-@media (max-width: 1090px) {
-  .app-shell {
-    grid-template-columns: minmax(0,1fr);
-    grid-template-areas: "bar" "nav" "main";
-    padding: 12px clamp(14px, 3vw, 32px) 28px;
-  }
-  .top-bar { padding: 3px 0 9px; }
-  .demo-tabs { display: flex; flex-wrap: wrap; padding: 0; margin: 2px 0 7px; gap: 5px; }
-  .demo-tabs button { width: auto; min-height: 45px; padding-inline: 13px; }
-  .demo-tabs button .icon { width: 20px; height: 20px; }
+@media (max-width: 600px) {
+  .app-shell { padding: 10px 14px 28px; }
+  .top-bar { flex-wrap: wrap; padding-bottom: 9px; margin-bottom: 13px; }
+  .demo-tabs button { padding-inline: 10px; }
+  .demo-tabs button .icon { width: 19px; height: 19px; }
 }
 @media (max-width: 770px) {
   .demo-grid { grid-template-columns: minmax(0, 1fr); }
@@ -487,8 +484,6 @@ canvas:active { cursor: grabbing; }
   #area { border-radius: 19px; height: 320px; }
   main[data-mode="parts"] #area { height: 320px; }
   .modes button, .actions button { font-size: 14px; padding-inline: 10px; }
-  #part-tools button { gap: 5px; padding-inline: 8px; }
-  #part-tools .icon { width: 14px; height: 14px; }
   .controls { padding: 11px; }
   #reset { margin-left: 0; }
 }
@@ -586,21 +581,39 @@ canvas:active { cursor: grabbing; }
 .part-detail dl { margin: 10px 0 13px; gap: 8px; }
 .part-catalog h3 { margin-bottom: 8px; }
 #part-photo {
-  display: inline-flex;
-  min-height: 45px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: var(--pill);
-  background: var(--primary);
-  color: #fff;
-  font-weight: 700;
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  padding: 9px;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid #c3d8c3;
+  border-radius: 16px;
+  background: #fff;
 }
-#part-photo:hover { background: var(--primary-dark); }
-#part-photo .icon { width: 19px; height: 19px; }
-
+#part-photo[data-kind="cad"] { background: #eff6ee; }
+#part-photo:hover { border-color: var(--primary); }
+#part-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 19vh, 178px);
+  object-fit: contain;
+  scale: var(--photo-scale, 1);
+}
+#part-photo .icon {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--primary-dark);
+  background: var(--surface-low);
+}
+.part-image-label { margin-top: 5px; font-size: 13px; line-height: 1.25; }
+.part-detail dl { margin-bottom: 0; }
 #part-gallery {
   width: min(730px, calc(100% - 24px));
   max-width: none;
@@ -699,12 +712,18 @@ canvas:active { cursor: grabbing; }
 @media (max-height: 470px) {
   .gallery-image-stage { height: 145px; }
 }
-#vacuum-views { margin-top: 7px; }
-#vacuum-views button { min-height: 36px; font-size: 14px; }
-
-main[data-mode="parts"] #area.show-vacuum-circuit { height: auto; }
-#area.show-vacuum-circuit #err { display: none; }
-
+#vacuum-detail {
+  margin-top: 8px;
+  background: var(--surface-low);
+  border-radius: 14px;
+}
+#vacuum-detail summary {
+  padding: 9px 13px;
+  color: var(--primary-dark);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 670;
+}
 #vacuum-circuit {
   --pipe: #91a59a;
   --flow: #13703c;
@@ -827,24 +846,28 @@ main[data-mode="parts"] #area.show-vacuum-circuit { height: auto; }
 
 /* The same viewport and playback controls also serve as the presentation. */
 #cycle-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-#present {
+#present, #exit-present {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 7px;
-  margin-left: auto;
+  gap: 8px;
   min-height: 44px;
-  padding: 7px 15px;
+  padding: 8px 16px;
   border: 0;
   border-radius: var(--pill);
-  background: var(--primary);
-  color: #fff;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 720;
   white-space: nowrap;
 }
+#present {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 3px 9px #16471b26;
+}
 #present:hover { background: var(--primary-dark); }
-#present .icon { width: 18px; height: 18px; }
+#exit-present { margin-left: auto; color: var(--muted); background: var(--surface-low); }
+#exit-present:hover { color: var(--ink); background: var(--secondary-container); }
+#present .icon, #exit-present .icon { width: 18px; height: 18px; }
 body.is-presenting { overflow: hidden; }
 #presentation.is-presenting {
   position: fixed;
@@ -872,12 +895,27 @@ body.is-presenting { overflow: hidden; }
   width: 100%;
   height: 100%;
 }
-#presentation.is-presenting #present {
-  background: var(--secondary-container);
-  color: var(--on-secondary-container);
+#presentation.is-presenting #area { border-radius: 20px 20px 0 0; }
+#presentation.is-presenting #viewer-foot { display: none; }
+#presentation.is-presenting .controls { padding-block: 6px 8px; }
+#presentation.is-presenting .controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "playback seek timeline";
+  align-items: center;
+  column-gap: 14px;
 }
-#presentation.is-presenting #present:hover { background: #c6e2c6; }
-#presentation.is-presenting .controls { padding-block: 8px 10px; }
+#presentation.is-presenting .timeline-head { grid-area: timeline; }
+#presentation.is-presenting .timeline-head label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#presentation.is-presenting #time { grid-area: seek; margin: 0; }
+#presentation.is-presenting .playback { grid-area: playback; }
+#presentation.is-presenting :is(#prev,#next,#reset) { display: none; }
 #token-focus {
   position: absolute;
   left: 0;
@@ -891,21 +929,28 @@ body.is-presenting { overflow: hidden; }
   pointer-events: none;
 }
 #follow-caption {
+  background: linear-gradient(110deg, #162921, #0b1813);
+  color: #fff;
+  padding: clamp(10px, 1.45vh, 19px) clamp(13px, 2.3vw, 37px);
+  border-radius: 0 0 20px 20px;
+}
+.caption-copy {
   display: grid;
-  flex: 1 1 315px;
-  gap: 1px;
-  min-width: 0;
-  color: var(--on-secondary-container);
-  line-height: 1.3;
+  gap: 3px;
+  border-left: 4px solid #a8eab6;
+  padding-left: clamp(9px, 1.25vw, 18px);
+  max-width: 90ch;
 }
-#follow-caption strong { font-size: clamp(16px, 1.65vw, 22px); }
-#follow-caption span { color: var(--muted); font-size: 14px; }
+#caption-step {
+  color: #b9f1c2;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 730;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#follow-title { font-size: clamp(23px, 2.8vw, 43px); line-height: 1.05; }
+#follow-detail { color: #eef5ef; font-size: clamp(15px, 1.65vw, 24px); line-height: 1.25; }
 #presentation.is-following canvas { cursor: default; }
-#presentation.is-following .viewer-foot { min-height: 60px; }
-@media (max-width: 540px), (max-height: 560px) {
-  #presentation.is-presenting #cycle-hint { display: none; }
-  #presentation.is-presenting .viewer-foot { min-height: 0; }
-}
 @media (max-width: 540px) {
   #presentation.is-presenting #cycle-toolbar { flex-wrap: nowrap; gap: 6px; }
   #presentation.is-presenting #cycle-views {
@@ -915,34 +960,26 @@ body.is-presenting { overflow: hidden; }
     gap: 4px;
   }
   #presentation.is-presenting #cycle-views button { padding-inline: 2px; font-size: 12px; }
-  #presentation.is-following #outlet-route { display: none; }
-  #follow-caption span { font-size: 13px; }
-  #presentation.is-presenting #present { width: 44px; padding: 0; }
-  #presentation.is-presenting #present span {
+  #exit-present { width: 44px; padding: 0; }
+  #exit-present span {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
+  #presentation.is-presenting .controls { column-gap: 8px; }
+  #presentation.is-presenting #play { min-width: 70px; }
+  #presentation.is-presenting #clock { font-size: 13px; }
+  #follow-detail { min-block-size: 3.75em; }
 }
 @media (max-height: 450px) {
   #presentation.is-presenting .viewer { padding: 8px; }
   #presentation.is-presenting .viewer-head { margin-bottom: 6px; }
-  #presentation.is-presenting .playback button { min-height: 36px; }
-  #presentation.is-presenting #time { margin-block: 0 3px; }
-}
-@media (max-height: 450px) and (min-width: 770px) {
-  #presentation.is-presenting .controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "timeline playback" "seek playback";
-    align-items: center;
-    column-gap: 16px;
-  }
-  #presentation.is-presenting .timeline-head { grid-area: timeline; }
-  #presentation.is-presenting #time { grid-area: seek; }
-  #presentation.is-presenting .playback { grid-area: playback; }
+  #presentation.is-presenting .playback button { min-height: 38px; }
+  #follow-caption { padding-block: 7px; }
+  #follow-title { font-size: 22px; }
+  #follow-detail { font-size: 14px; }
 }
 
 </style>
@@ -950,8 +987,8 @@ body.is-presenting { overflow: hidden; }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="i-device" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M12 17h.01"/></symbol>
-    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m3 16 5-4 4 3 3-3 6 5"/></symbol>
+
+
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19h18L12 4z"/><path d="M12 10v4M12 17h.01"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
@@ -960,7 +997,7 @@ body.is-presenting { overflow: hidden; }
     <symbol id="i-cutaway" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9M8 5.3l8 4.4"/></symbol>
     <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
     <symbol id="i-exit-fullscreen" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
-    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.7"/></symbol>
     <symbol id="i-previous" viewBox="0 0 24 24"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></symbol>
@@ -973,15 +1010,21 @@ body.is-presenting { overflow: hidden; }
 <div class="app-shell">
   <header class="top-bar">
     <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span><span>Kindose</span></div>
+    <nav class="demo-tabs" aria-label="Hardware demo views">
+      <button type="button" data-demo-mode="cycle" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg>Dispense Cycle</button>
+      <button type="button" data-demo-mode="parts" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-cutaway"/></svg>Parts Cutaway</button>
+    </nav>
   </header>
-  <nav class="demo-tabs" aria-label="Hardware demo views">
-    <button type="button" data-demo-mode="cycle" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg>Dispense Cycle</button>
-    <button type="button" data-demo-mode="parts" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-cutaway"/></svg>Parts Cutaway</button>
-  </nav>
   <main id="main" data-mode="cycle" tabindex="-1">
     <div class="page-head">
-      <h1 id="demo-title">Circular vacuum dispenser</h1>
-      <span>Group 16 · Prototype cutaway</span>
+      <div>
+        <h1 id="demo-title">Circular vacuum dispenser</h1>
+        <p>Group 16 · Prototype cutaway</p>
+      </div>
+      <button id="present" type="button" aria-haspopup="dialog" aria-controls="presentation" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#i-fullscreen"/></svg>
+        Present fullscreen
+      </button>
     </div>
     <div class="demo-grid">
       <section id="presentation" class="viewer-column" aria-label="Interactive 3D mechanism">
@@ -994,9 +1037,9 @@ body.is-presenting { overflow: hidden; }
                 <button type="button" data-view="top" aria-pressed="false">Top View</button>
                 <button type="button" data-view="cut" aria-pressed="false">Outlet Cutaway</button>
               </div>
-              <button id="present" type="button" disabled>
-                <svg class="icon" aria-hidden="true"><use href="#i-fullscreen"/></svg>
-                <span>Present fullscreen</span>
+              <button id="exit-present" type="button" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-exit-fullscreen"/></svg>
+                <span>Exit fullscreen</span>
               </button>
             </div>
             <div id="part-zones" class="modes" role="group" aria-label="Mechanism areas" hidden>
@@ -1005,62 +1048,9 @@ body.is-presenting { overflow: hidden; }
               <button type="button" data-zone="vacuum" aria-pressed="false">Vacuum system</button>
               <button type="button" data-zone="controls" aria-pressed="false">Front controls</button>
             </div>
-            <div id="vacuum-views" class="modes" role="group" aria-label="Vacuum system views" hidden>
-              <button type="button" data-vacuum-view="airflow" aria-pressed="true">Airflow diagram</button>
-              <button type="button" data-vacuum-view="location" aria-pressed="false">3D location</button>
-            </div>
           </div>
           <div id="model-viewport">
             <div id="area">
-              <section id="vacuum-circuit" aria-label="Vacuum airflow diagram" data-phase="pickup" hidden>
-                <div class="circuit-controls">
-                  <span>Airflow</span>
-                  <div role="group" aria-label="Vacuum cycle phase">
-                    <button type="button" data-vacuum-phase="pickup" aria-pressed="true">Pick up</button>
-                    <button type="button" data-vacuum-phase="release" aria-pressed="false">Release</button>
-                  </div>
-                </div>
-                <div class="circuit-map">
-                  <button type="button" class="circuit-node" data-circuit-node="tip" aria-haspopup="dialog">
-                    <img alt="" width="52" height="48">
-                    <span class="circuit-node-copy">
-                      <strong>Suction tip</strong>
-                      <small id="tip-status">Holds token</small>
-                    </span>
-                  </button>
-                  <div class="pipe pipe-tip" aria-hidden="true"><i></i></div>
-                  <button type="button" class="circuit-node" data-circuit-node="tube" aria-pressed="false">
-                    <img alt="" width="52" height="48">
-                    <span class="circuit-node-copy"><strong>Tubing &amp; tees</strong></span>
-                  </button>
-                  <div class="pipe pipe-feed" aria-hidden="true"></div>
-                  <div class="pipe pipe-pump" aria-hidden="true"></div>
-                  <div class="pipe pipe-sensor" aria-hidden="true"></div>
-                  <div class="pipe pipe-vent" aria-hidden="true"></div>
-                  <button type="button" class="circuit-node" data-circuit-node="pump" aria-pressed="true">
-                    <img alt="" width="52" height="48">
-                    <span class="circuit-node-copy">
-                      <strong>Vacuum pump</strong>
-                      <small id="pump-status">On</small>
-                    </span>
-                  </button>
-                  <button type="button" class="circuit-node" data-circuit-node="pressure" aria-pressed="false">
-                    <img alt="" width="52" height="48">
-                    <span class="circuit-node-copy">
-                      <strong>Pressure sensor</strong>
-                      <small id="sensor-status">Checks seal</small>
-                    </span>
-                  </button>
-                  <button type="button" class="circuit-node" data-circuit-node="vent" aria-pressed="false">
-                    <img alt="" width="52" height="48">
-                    <span class="circuit-node-copy">
-                      <strong>Vent valve</strong>
-                      <small id="vent-status">Closed</small>
-                    </span>
-                  </button>
-                </div>
-                <p id="circuit-description" aria-live="polite"></p>
-              </section>
               <canvas aria-label="Interactive 3D dispenser model"></canvas>
               <span id="tray-callout" hidden>Front collection tray</span>
               <span id="token-focus" aria-hidden="true" hidden></span>
@@ -1072,8 +1062,14 @@ body.is-presenting { overflow: hidden; }
               </div>
             </div>
           </div>
+          <div id="follow-caption" hidden>
+            <div class="caption-copy" aria-live="polite" aria-atomic="true">
+              <span id="caption-step"></span>
+              <strong id="follow-title"></strong>
+              <span id="follow-detail"></span>
+            </div>
+          </div>
           <div id="viewer-foot" class="viewer-foot">
-            <p id="follow-caption" hidden><strong id="follow-title"></strong><span id="follow-detail"></span></p>
             <p id="vacuum-location-label" class="hint" hidden>Rear-left of the base · proposed mounting</p>
             <div id="cycle-legend" class="legend"><span><i class="dot bay-dot"></i>Bay B</span><span><i class="dot token-dot"></i>Tracked test token</span></div>
             <div id="outlet-route" aria-label="Outlet path" hidden>
@@ -1084,11 +1080,58 @@ body.is-presenting { overflow: hidden; }
             <div id="part-legend" class="legend" hidden><span><i class="dot bay-dot"></i>Selected part</span><span><i class="dot proposed-dot"></i>Proposed location</span></div>
             <p id="cycle-hint" class="hint">Drag to rotate · scroll or pinch to zoom</p>
           </div>
-          <div id="part-tools" class="actions" role="group" aria-label="Cutaway controls" hidden>
-            <button id="part-isolate" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg><span>Isolate part</span></button>
-            <button id="part-context" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg><span>In assembly</span></button>
-            <button id="part-reset" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset view</button>
-          </div>
+          <details id="vacuum-detail" hidden>
+            <summary>Airflow diagram</summary>
+            <section id="vacuum-circuit" aria-label="Vacuum airflow diagram" data-phase="pickup">
+              <div class="circuit-controls">
+                <span>Airflow</span>
+                <div role="group" aria-label="Vacuum cycle phase">
+                  <button type="button" data-vacuum-phase="pickup" aria-pressed="true">Pick up</button>
+                  <button type="button" data-vacuum-phase="release" aria-pressed="false">Release</button>
+                </div>
+              </div>
+              <div class="circuit-map">
+                <button type="button" class="circuit-node" data-circuit-node="tip" aria-haspopup="dialog">
+                  <img alt="" width="52" height="48">
+                  <span class="circuit-node-copy">
+                    <strong>Suction tip</strong>
+                    <small id="tip-status">Holds token</small>
+                  </span>
+                </button>
+                <div class="pipe pipe-tip" aria-hidden="true"><i></i></div>
+                <button type="button" class="circuit-node" data-circuit-node="tube" aria-pressed="false">
+                  <img alt="" width="52" height="48">
+                  <span class="circuit-node-copy"><strong>Tubing &amp; tees</strong></span>
+                </button>
+                <div class="pipe pipe-feed" aria-hidden="true"></div>
+                <div class="pipe pipe-pump" aria-hidden="true"></div>
+                <div class="pipe pipe-sensor" aria-hidden="true"></div>
+                <div class="pipe pipe-vent" aria-hidden="true"></div>
+                <button type="button" class="circuit-node" data-circuit-node="pump" aria-pressed="true">
+                  <img alt="" width="52" height="48">
+                  <span class="circuit-node-copy">
+                    <strong>Vacuum pump</strong>
+                    <small id="pump-status">On</small>
+                  </span>
+                </button>
+                <button type="button" class="circuit-node" data-circuit-node="pressure" aria-pressed="false">
+                  <img alt="" width="52" height="48">
+                  <span class="circuit-node-copy">
+                    <strong>Pressure sensor</strong>
+                    <small id="sensor-status">Checks seal</small>
+                  </span>
+                </button>
+                <button type="button" class="circuit-node" data-circuit-node="vent" aria-pressed="false">
+                  <img alt="" width="52" height="48">
+                  <span class="circuit-node-copy">
+                    <strong>Vent valve</strong>
+                    <small id="vent-status">Closed</small>
+                  </span>
+                </button>
+              </div>
+              <p id="circuit-description" aria-live="polite"></p>
+            </section>
+          </details>
         </div>
 
         <div id="cycle-controls" class="controls card">
@@ -1127,14 +1170,19 @@ body.is-presenting { overflow: hidden; }
       </aside>
 
       <aside id="parts-panel" class="panel" aria-label="Part specifications and locations" hidden>
-        <div class="part-detail card" aria-live="polite" aria-atomic="true">
+        <div class="part-detail card">
           <div class="part-header"><span class="detail-index" id="detail-index" aria-hidden="true"></span><span id="part-kind" class="part-badge"></span></div>
-          <h2 id="part-name"></h2>
+          <h2 id="part-name" aria-live="polite"></h2>
+          <button id="part-photo" type="button" aria-haspopup="dialog">
+            <img id="part-preview" alt="" decoding="async">
+            <svg class="icon" aria-hidden="true"><use href="#i-fullscreen"/></svg>
+          </button>
+          <p class="part-image-label" id="part-image-label"></p>
           <dl>
             <div><dt id="part-spec-label">What to buy</dt><dd id="part-spec"></dd></div>
             <div><dt>Where it goes</dt><dd id="part-location"></dd></div>
           </dl>
-          <button id="part-photo" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><span>View photo</span></button>
+
         </div>
         <div class="part-catalog card">
           <h3 id="part-zone-title">Pickup &amp; bays</h3>
@@ -2467,8 +2515,6 @@ const catalog = [
 let demoMode = 'cycle';
 let partZone = 'pickup';
 let selectedPart = catalog[0];
-let isolated = false;
-let assemblyContext = false;
 let partsHalfHeight = 164;
 let sceneReady = false;
 let sceneDirty = true;
@@ -2486,7 +2532,6 @@ const partAnchors = {
   SP052: [0,15,124]
 };
 const vacuumContext = new Set(['P000','P001','P002','P003','P011','P052','P060','P061','P066','P067','P068']);
-const enclosureGroups = new Set(['Housing','Frame','Cartridges','Lift','Pickup','Drive','Outlet','Pneumatics','Interface']);
 const ray = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 const point = new THREE.Vector3();
@@ -2673,49 +2718,25 @@ gallery.addEventListener('click', event => {
   backdropDown = false;
 });
 
-const vacuumViews = [...document.querySelectorAll('[data-vacuum-view]')];
 const vacuumPhases = [...document.querySelectorAll('[data-vacuum-phase]')];
 const circuitNodes = [...document.querySelectorAll('[data-circuit-node]')];
 const vacuumCircuit = $('vacuum-circuit');
 const pickupTip = catalog.find(part => part.id === 'tip');
-let vacuumView = 'airflow';
 
 function inVacuumZone() {
   return demoMode === 'parts' && partZone === 'vacuum';
 }
 
-function viewingVacuumCircuit() {
-  return inVacuumZone() && vacuumView === 'airflow';
-}
-
 function syncMechanismView() {
   const inspecting = demoMode === 'parts';
   const vacuum = inVacuumZone();
-  const diagram = viewingVacuumCircuit();
-  area.classList.toggle('show-vacuum-circuit', diagram);
-  vacuumCircuit.hidden = !diagram;
-  area.querySelector('canvas').hidden = diagram;
-  $('vacuum-views').hidden = !vacuum;
-  $('viewer-foot').hidden = diagram;
-  $('part-pins').hidden = !inspecting || diagram;
-  $('part-tools').hidden = !inspecting || diagram;
-  $('part-context').hidden = vacuum;
-  $('part-legend').hidden = !inspecting || diagram || vacuum;
+  $('part-pins').hidden = !inspecting;
+  $('part-legend').hidden = !inspecting;
+  $('vacuum-location-label').hidden = !vacuum;
+  $('cycle-hint').textContent = inspecting ? 'Select a marker or part name' : 'Drag to rotate · scroll or pinch to zoom';
+  $('vacuum-detail').hidden = !vacuum;
+  if (!vacuum) $('vacuum-detail').open = false;
   updateOutletOverlay();
-  for (const button of vacuumViews) {
-    button.setAttribute('aria-pressed',button.dataset.vacuumView === vacuumView);
-  }
-  $('vacuum-views').querySelector('[data-vacuum-view="location"]').disabled = !sceneReady;
-}
-
-function showVacuumView(view) {
-  if (view === vacuumView) return;
-  vacuumView = view;
-  isolated = false;
-  assemblyContext = view === 'location';
-  syncMechanismView();
-  selectPart(selectedPart);
-  fadeIn(viewingVacuumCircuit() ? vacuumCircuit : area.querySelector('canvas'),{opacity:.60,offset:0});
 }
 
 function showVacuumPhase(phase) {
@@ -2735,9 +2756,6 @@ function showVacuumPhase(phase) {
   }
 }
 
-for (const button of vacuumViews) {
-  button.addEventListener('click',() => showVacuumView(button.dataset.vacuumView));
-}
 for (const button of vacuumPhases) {
   button.addEventListener('click',() => showVacuumPhase(button.dataset.vacuumPhase));
 }
@@ -2760,12 +2778,19 @@ function renderPartPanel() {
   $('part-spec-label').textContent = selectedPart.kind === 'Fabricate' ? 'What to make' : 'What to buy';
   $('part-spec').textContent = selectedPart.spec;
   $('part-location').textContent = selectedPart.location;
-  $('part-photo').querySelector('span').textContent = selectedPart.kind === 'Fabricate' ? 'View CAD' : 'View photo';
-  $('vacuum-location-label').hidden = !inVacuumZone() || viewingVacuumCircuit() || isolated;
-  $('part-isolate').setAttribute('aria-pressed', isolated);
-  $('part-isolate').querySelector('span').textContent = isolated ? (inVacuumZone() ? 'Show location' : 'Show detail') : 'Isolate part';
-  $('part-context').setAttribute('aria-pressed', assemblyContext);
-  $('part-context').querySelector('span').textContent = assemblyContext ? 'Exit assembly view' : 'In assembly';
+  const photos = partPhotos[selectedPart.id];
+  const photo = photos[0];
+  const preview = $('part-preview');
+  const photoButton = $('part-photo');
+  if (preview.getAttribute('src') !== photo.src) {
+    preview.src = photo.src;
+    preview.style.setProperty('--photo-scale', photo.zoom || 1);
+    fadeIn(preview, {offset:0, duration:180});
+  }
+  photoButton.dataset.kind = photo.kind;
+  photoButton.setAttribute('aria-label', 'Enlarge image of ' + selectedPart.label);
+  const description = photo.kind === 'cad' ? 'Prototype CAD' : 'Reference product photo';
+  $('part-image-label').textContent = photos.length > 1 ? description + ' · ' + photos.length + ' images' : description;
   for (const button of zoneButtons) {
     button.setAttribute('aria-pressed', button.dataset.zone === partZone);
   }
@@ -2818,14 +2843,10 @@ function buildPartButtons() {
 
 function viewTreatment(part) {
   const {id, group, section} = part;
-  if (assemblyContext) {
-    if (inVacuumZone()) {
-      if (!section && group === 'Pneumatics') return 'solid';
-      const context = vacuumContext.has(id) || (group === 'Cartridges' && !part.name.startsWith('Sample'));
-      return !section && context ? 'context' : 'hidden';
-    }
-    if (!section && enclosureGroups.has(group) && !part.name.startsWith('Sample')) return 'context';
-    return 'hidden';
+  if (partZone === 'vacuum') {
+    if (!section && group === 'Pneumatics') return 'solid';
+    const context = vacuumContext.has(id) || (group === 'Cartridges' && !part.name.startsWith('Sample'));
+    return !section && context ? 'context' : 'hidden';
   }
   if (partZone === 'pickup') {
     if (!section && ['Cartridges','Lift','Pickup'].includes(group)) return 'solid';
@@ -2834,8 +2855,7 @@ function viewTreatment(part) {
     if (id === 'P010') return 'context';
     if (!section && group === 'Drive') return 'solid';
     if (group === 'Outlet' && (section || id !== 'P052')) return 'solid';
-  } else if (partZone === 'vacuum' && group === 'Pneumatics') {
-    return 'solid';
+
   } else if (partZone === 'controls' && group === 'Interface') {
     if (selectedPart.id === 'electronics' && ['P074','P075','P076','P077'].includes(id)) {
       return 'context';
@@ -2850,7 +2870,7 @@ function paintPartScene() {
   const selection = new Set(selectedPart.meshes.map(id => meshById.get(id)));
   for (const [mesh, part] of objects) {
     const isSelected = selection.has(mesh);
-    const treatment = isolated ? 'hidden' : viewTreatment(part);
+    const treatment = viewTreatment(part);
     mesh.visible = isSelected || treatment !== 'hidden';
     mesh.userData.context = !isSelected && treatment === 'context';
     const ghost = mesh.userData.context;
@@ -2866,8 +2886,8 @@ function paintPartScene() {
     } else if (material.color.r > material.color.g * 1.8 && material.color.r > material.color.b * 2) {
       material.color.copy(warmPartNeutral);
     }
-    const showThroughAssembly = assemblyContext && isSelected;
-    material.opacity = ghost ? (assemblyContext ? .12 : .18) : 1;
+    const showThroughAssembly = inVacuumZone() && isSelected;
+    material.opacity = ghost ? (inVacuumZone() ? .12 : .18) : 1;
     material.transparent = ghost || showThroughAssembly;
     material.depthWrite = !ghost;
     mesh.renderOrder = showThroughAssembly ? 5 : 0;
@@ -2918,13 +2938,13 @@ function fitPartScene() {
   if (!sceneReady) return;
   scene.updateMatrixWorld(true);
   const boxes = [...meshById.values()]
-    .filter(mesh => mesh.visible && (assemblyContext || !mesh.userData.context))
+    .filter(mesh => mesh.visible && (inVacuumZone() || !mesh.userData.context))
     .map(mesh => new THREE.Box3().setFromObject(mesh));
   if (!boxes.length) return;
   const bounds = boxes.reduce((box, other) => box.union(other),new THREE.Box3());
   bounds.getCenter(ctl.target);
   cam.zoom = 1;
-  const direction = assemblyContext ? (inVacuumZone() ? [-.78,1,.68] : [.30,-1,.68])
+  const direction = inVacuumZone() ? [-.78,1,.68]
     : selectedPart.id === 'electronics' ? [.48,-1,.52]
     : selectedPart.id === 'outlet' ? [1,-.85,.52]
     : zones[partZone].direction;
@@ -2953,7 +2973,7 @@ function fitPartScene() {
   const aspect = area.clientWidth / area.clientHeight;
   const halfWidth = (screenBounds.max.x - screenBounds.min.x) / 2;
   const halfHeight = (screenBounds.max.y - screenBounds.min.y) / 2;
-  const padding = inVacuumZone() && assemblyContext ? 1.10 : 1.22;
+  const padding = inVacuumZone() ? 1.10 : 1.22;
   partsHalfHeight = Math.max(halfHeight, halfWidth / aspect, 13) * padding;
   fitOnResize = true;
   size();
@@ -2971,14 +2991,12 @@ function selectPart(part) {
 
 function showZone(zone) {
   partZone = zone;
-  isolated = false;
-  assemblyContext = false;
-  vacuumView = 'airflow';
+  $('vacuum-detail').open = false;
   syncMechanismView();
   buildPartButtons();
   selectPart(catalog.find(part => part.zone === partZone));
   fadeIn($('part-list').closest('.part-catalog'));
-  fadeIn(viewingVacuumCircuit() ? vacuumCircuit : area.querySelector('canvas'),{opacity:.60,offset:0});
+  fadeIn(modelCanvas,{opacity:.60,offset:0});
 }
 
 function showMode(mode) {
@@ -2990,7 +3008,7 @@ function showMode(mode) {
   for (const button of document.querySelectorAll('[data-demo-mode]')) {
     button.setAttribute('aria-pressed', button.dataset.demoMode === mode);
   }
-  for (const id of ['cycle-toolbar','cycle-controls','cycle-panel','cycle-legend']) {
+  for (const id of ['cycle-toolbar','cycle-controls','cycle-panel','cycle-legend','present']) {
     $(id).hidden = inspecting;
   }
   for (const id of ['part-zones','parts-panel']) {
@@ -3000,7 +3018,6 @@ function showMode(mode) {
   playing = false;
   if (inspecting) {
     if (sceneReady) paintPose(0);
-    $('part-isolate').disabled = $('part-context').disabled = $('part-reset').disabled = !sceneReady;
     buildPartButtons();
     selectPart(selectedPart);
   } else {
@@ -3009,11 +3026,11 @@ function showMode(mode) {
     update();
   }
   fadeIn($(inspecting ? 'parts-panel' : 'cycle-panel'));
-  fadeIn(viewingVacuumCircuit() ? vacuumCircuit : area.querySelector('canvas'),{opacity:.55,offset:0});
+  fadeIn(modelCanvas,{opacity:.55,offset:0});
 }
 
 function positionPins() {
-  if (!sceneReady || demoMode !== 'parts' || viewingVacuumCircuit()) return;
+  if (!sceneReady || demoMode !== 'parts') return;
   scene.updateMatrixWorld(true);
   cam.updateMatrixWorld(true);
   const width = area.clientWidth;
@@ -3024,8 +3041,7 @@ function positionPins() {
     const mesh = meshById.get(id);
     // The planned-location markers appear only when that part is selected.
     const coveredBearing = part.id === 'bearing' && selectedPart.id === 'belt';
-    const shouldHide = ((isolated || (assemblyContext && !inVacuumZone())) && part !== selectedPart)
-      || !mesh.visible || mesh.userData.context || coveredBearing;
+    const shouldHide = !mesh.visible || mesh.userData.context || coveredBearing;
     if (!shouldHide) {
       const anchor = partAnchors[id];
       if (anchor) point.set(...anchor).applyMatrix4(mesh.matrixWorld);
@@ -3085,18 +3101,6 @@ for (const button of document.querySelectorAll('[data-demo-mode]')) {
 for (const button of zoneButtons) {
   button.addEventListener('click', () => showZone(button.dataset.zone));
 }
-$('part-isolate').addEventListener('click', () => {
-  isolated = !isolated;
-  assemblyContext = !isolated && inVacuumZone() && vacuumView === 'location';
-  selectPart(selectedPart);
-});
-$('part-context').addEventListener('click', () => {
-  assemblyContext = !assemblyContext;
-  isolated = false;
-  selectPart(selectedPart);
-});
-$('part-reset').addEventListener('click', () => fitPartScene());
-
 function setup(){
  THREE.ColorManagement.legacyMode=false;
  rend=new THREE.WebGLRenderer({canvas:area.querySelector('canvas'),antialias:true,alpha:true});rend.setPixelRatio(Math.min(devicePixelRatio,2));rend.outputEncoding=THREE.sRGBEncoding;scene=new THREE.Scene();cam=new THREE.OrthographicCamera(-150,150,150,-150,.1,2000);cam.up.set(0,0,1);ctl=new THREE.OrbitControls(cam,rend.domElement);ctl.minZoom=.5;ctl.maxZoom=5;
@@ -3177,7 +3181,6 @@ function setFollowing(active) {
     button.setAttribute('aria-pressed', String(!active && button.dataset.view === view));
   }
   $('presentation').classList.toggle('is-following', active);
-  $('follow-caption').hidden = !active;
   $('cycle-hint').hidden = active;
   tokenFocus.hidden = true;
   ctl.enabled = !active;
@@ -3331,11 +3334,15 @@ function update(){
  const established = f >= 102 && f < 224;
  const counted = !fault && pose.token[2] + 111 <= 77 && f >= 224;
  const gateOpen = pose.gate[3] > .035;
- if (followingToken) {
+ if (presenting) {
    let detail = st[2];
    if (st[0] === 224 && counted) detail = 'The IR sensor has counted one token. The holding gate is still closed.';
    if (f >= last() && !fault) detail = 'The test token is ready in the front tray.';
-   setLabel($('follow-title'), st[1]);
+   const heading = $('follow-title');
+   const step = fault ? 'Pickup failure' : 'Step ' + (idx + 1) + ' / ' + stages.length;
+   setLabel($('caption-step'), step);
+   if (heading.textContent !== st[1]) fadeIn(heading.parentElement, {opacity:.80, offset:0, duration:220});
+   setLabel(heading, st[1]);
    setLabel($('follow-detail'), detail);
  }
  const outletStep = fault || f < 224 ? '' : f < 324 ? 'gate' : f < 356 ? 'guide' : 'tray';
@@ -3395,9 +3402,10 @@ $('scenario').onchange = () => { range.max = last(); jump(0); };
 
 const presentation = $('presentation');
 const presentButton = $('present');
+const exitButton = $('exit-present');
 const presentationPeers = [
   document.querySelector('.skip-link'), document.querySelector('.top-bar'),
-  document.querySelector('.demo-tabs'), document.querySelector('.page-head'),
+  document.querySelector('.page-head'),
   $('cycle-panel'), $('parts-panel')
 ];
 let presenting = false;
@@ -3418,9 +3426,9 @@ function setPresenting(active) {
     presentation.removeAttribute('aria-modal');
     viewportExpansion?.cancel();
   }
-  presentButton.querySelector('span').textContent = active ? 'Exit fullscreen' : 'Present fullscreen';
-  presentButton.querySelector('use').setAttribute('href', active ? '#i-exit-fullscreen' : '#i-fullscreen');
-  presentButton.focus({preventScroll:true});
+  $('follow-caption').hidden = !active;
+  exitButton.hidden = !active;
+  (active ? exitButton : presentButton).focus({preventScroll:true});
 }
 
 function openPresentation() {
@@ -3466,10 +3474,8 @@ function closePresentation() {
   }
 }
 
-presentButton.addEventListener('click', () => {
-  if (presenting) closePresentation();
-  else openPresentation();
-});
+presentButton.addEventListener('click', openPresentation);
+exitButton.addEventListener('click', closePresentation);
 document.addEventListener('fullscreenchange', () => {
   if (document.fullscreenElement === presentation) {
     if (presenting) nativePresentation = true;
